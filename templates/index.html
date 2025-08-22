@@ -1,0 +1,39 @@
+{%extends 'base.html'%}
+
+{%block head%}
+<title>Blood Tracker</title>
+{%endblock%}
+
+{%block body%}
+<div class="content">
+    <h1>Blood Donor List</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Blood Type</th>
+            <th>Actions</th>
+        </tr>
+        {% for donor in donors %}
+            <tr>
+                <td>{{ donor.id }}</td>
+                <td>{{ donor.name }}</td>
+                <td>{{ donor.blood_type}}</td>
+                <td>
+                    <a id="delete_link" href="/delete/{{ donor.id }}">Delete</a>
+                    <br>
+                    <a id="update_link" href="/update/{{ donor.id }}">Edit</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <form action="/" method="POST">
+        <input type="text" id="id" name="id" placeholder="ID">
+        <input type="text" id="name" name="name" placeholder="Name">
+        <input type="text" id="blood_type" name="blood_type" placeholder="Blood Type">
+        <button type="submit">Add Donor</button>
+    </form>
+
+</div>
+{%endblock%}  

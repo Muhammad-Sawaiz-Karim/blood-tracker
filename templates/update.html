@@ -1,0 +1,18 @@
+{%extends 'base.html'%}
+
+{%block head%}
+<title>Edit donor</title>
+{%endblock%}
+
+{%block body%}
+<div class="content">
+    <h1>Edit donor</h1>
+
+    <form action="/update/{{ donor.id }}" method="POST">
+        <input type="text" id="name" name="name" placeholder="{{ donor.name }}">
+        <input type="text" id="blood_type" name="blood_type" placeholder="{{ donor.blood_type }}">
+        <button type="submit">Edit Donor</button>
+    </form>
+
+</div>
+{%endblock%}
